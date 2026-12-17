@@ -13,13 +13,14 @@ function M.register()
     vim.api.nvim_create_autocmd("FileType", {
         group = group,
         pattern = "markdown",
-        callback = function()
+        callback = function(ev)
             -- blink reads this flag to decide whether to show its popup
             vim.b.completion = false
             -- buffer-local insert-mode maps. The table form is the
             -- vim.keymap.set style that utils/map.lua accepts.
-            Map.imap("<Tab>", "<C-t>", { buf = true, remap = true, desc = "Indent List" })
-            Map.imap("<S-Tab>", "<C-d>", { buf = true, remap = true, desc = "Un-indent List" })
+            -- Note: `buf` requires an integer buffer handle (unlike legacy `buffer = true`).
+            Map.imap("<Tab>", "<C-t>", { buf = ev.buf, remap = true, desc = "Indent List" })
+            Map.imap("<S-Tab>", "<C-d>", { buf = ev.buf, remap = true, desc = "Un-indent List" })
         end,
     })
 end

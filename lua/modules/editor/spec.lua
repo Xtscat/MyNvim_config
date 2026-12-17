@@ -17,6 +17,9 @@ return {
     { "nguyenvukhang/nvim-toggler", config = cfg("toggler") },
     {
         "okuuva/auto-save.nvim",
+        -- Explicit directory name so lazy.nvim clones okuuva's fork cleanly instead
+        -- of reusing an existing Pocco81/auto-save.nvim checkout on disk.
+        name = "okuuva-auto-save.nvim",
         cmd = "ASToggle",
         event = { "InsertLeave", "TextChanged", "BufLeave", "FocusLost" },
         config = cfg("autosave"),

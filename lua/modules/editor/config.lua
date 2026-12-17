@@ -59,12 +59,13 @@ function M.autosave()
             defer_save = { "InsertLeave", "TextChanged" },
             cancel_deferred_save = { "InsertEnter" },
         },
-        -- Only save "normal" buffers: skip non-modifiable ones (terminals,
-        -- quickfix, ...), lua (so it doesn't save half-edited config) and
-        -- "bigfile" -- the filetype snacks gives files above 20MB, which would
-        -- otherwise be written on every TextChanged.
+        -- Only save normal file buffers: skip special buftypes (terminals,
+        -- quickfix, diffbandit's acwrite commit buffer, ...), non-modifiable
+        -- buffers, lua (avoid saving half-edited config) and snacks' "bigfile".
         condition = function(buf)
-            return vim.bo[buf].modifiable and not skip_ft[vim.bo[buf].filetype]
+            return vim.bo[buf].buftype == ""
+                and vim.bo[buf].modifiable
+                and not skip_ft[vim.bo[buf].filetype]
         end,
         write_all_buffers = true,
         debounce_delay = 135,

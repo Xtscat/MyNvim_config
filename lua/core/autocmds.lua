@@ -55,7 +55,9 @@ local function cursorline_allowed(win)
         return false
     end
     local buf = vim.api.nvim_win_get_buf(win)
-    return not cursorline_exclude_ft[vim.bo[buf].filetype]
+    -- Only manage normal file buffers so plugin panels (diffbandit commit panel,
+    -- neo-tree, Outline, trouble, terminals, etc.) keep control of their own cursorline.
+    return vim.bo[buf].buftype == "" and not cursorline_exclude_ft[vim.bo[buf].filetype]
 end
 
 vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "WinEnter", "BufEnter" }, {
@@ -63,11 +65,11 @@ vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "WinEnter", "BufEnt
     callback = function()
         cursorline_timer:stop()
         local win = vim.api.nvim_get_current_win()
-        if vim.wo[win].cursorline then
-            vim.wo[win].cursorline = false
-        end
         if not cursorline_allowed(win) then
             return
+        end
+        if vim.wo[win].cursorline then
+            vim.wo[win].cursorline = false
         end
         cursorline_timer:start(50, 0, vim.schedule_wrap(function()
             if vim.api.nvim_get_current_win() == win and cursorline_allowed(win) then
@@ -82,7 +84,7 @@ vim.api.nvim_create_autocmd("WinLeave", {
     callback = function()
         cursorline_timer:stop()
         local win = vim.api.nvim_get_current_win()
-        if vim.api.nvim_win_is_valid(win) and vim.wo[win].cursorline then
+        if cursorline_allowed(win) and vim.wo[win].cursorline then
             vim.wo[win].cursorline = false
         end
     end,
