@@ -1,7 +1,7 @@
 -- modules/ui/config.lua
 --
 -- Setup for the look-and-layout plugins: colorscheme, bars, scrollbar,
--- indent guides, cursorline, window layout (edgy) and terminal.
+-- window layout (edgy) and terminal.
 
 local M = {}
 
@@ -31,6 +31,19 @@ function M.catppuccin()
     })
 end
 
+-- The dark theme defines the @lsp.* semantic-token groups explicitly (navarasu
+-- colours `property` cyan and friends); nothing here overrides them, so they
+-- would keep those colours in the light theme -- e.g. table keys in a Lua file
+-- rendering pale cyan. Neovim already links every @lsp.type.X to its @X capture
+-- by default, so dropping the leftovers puts the theme back in charge.
+local function fix_lsp_groups()
+    for _, group in ipairs(vim.fn.getcompletion("", "highlight")) do
+        if group:match("^@lsp%.") then
+            pcall(vim.cmd, "hi clear " .. group)
+        end
+    end
+end
+
 -- One Half Light on catppuccin's engine. `colors_name` is cleared first on
 -- purpose: changing 'background' makes Neovim re-source the active colorscheme,
 -- so the old theme would be re-applied for nothing before the switch.
@@ -41,19 +54,6 @@ function M.theme_day()
     -- (@lsp.type.enumMember and friends) and its definitions should win.
     fix_lsp_groups()
     vim.cmd.colorscheme("catppuccin-latte")
-end
-
--- The dark theme defines the @lsp.* semantic-token groups explicitly (navarasu
--- colours `property` cyan and friends); nothing here overrides them, so they
--- would keep those colours in the light theme -- e.g. table keys in a Lua file
--- rendering pale cyan. Neovim already links every @lsp.type.X to its @X capture
--- by default, so dropping the leftovers puts the theme back in charge.
-function fix_lsp_groups()
-    for _, group in ipairs(vim.fn.getcompletion("", "highlight")) do
-        if group:match("^@lsp%.") then
-            pcall(vim.cmd, "hi clear " .. group)
-        end
-    end
 end
 
 -- The previous day theme, kept for A/B while the engine swap settles.
@@ -212,56 +212,6 @@ function M.scrollbar()
             "TelescopePrompt",
             "bigfile",
         },
-    })
-end
-
--- Indent guides + scope highlight.
-function M.indent_blankline()
-    require("ibl").setup({
-        indent = {
-            char = { "╎" },
-            smart_indent_cap = true,
-        },
-        scope = {
-            show_start = false,
-            show_end = false,
-            highlight = { "Function", "Label" },
-        },
-    })
-end
-
--- Highlight of the current line / word.
-function M.cursorline()
-    local cursorword_hl = { underline = true }
-    require("nvim-cursorline").setup({
-        -- "bigfile" is the filetype snacks give files above 20MB. Setting
-        -- 'cursorline' off by hand does not hold there: the plugin's own
-        -- CursorMoved timer switches wo.cursorline back on, so its filetype
-        -- filter is the only place the switch can stay off (cursorword
-        -- underline is skipped by the same filter).
-        disable_filetypes = { "bigfile" },
-        -- Delayed current-line highlight: off while moving, lit after `timeout`
-        -- ms of no movement (keeps the screen calm).
-        cursorline = {
-            enable = true,
-            timeout = 50,
-            number = true,
-        },
-        -- Underline every occurrence of the word under the cursor.
-        cursorword = {
-            enable = true,
-            min_length = 3,
-            hl = cursorword_hl,
-        },
-    })
-    -- nvim-cursorline only defines the CursorWord group once, at VimEnter.
-    -- Every colorscheme here starts with `hi clear` (edge.vim and onedark's
-    -- init both do), and sunset applies them from a timer *after* VimEnter,
-    -- so the group loses its attributes and the underline silently disappears
-    -- on every day/night switch. The group id survives `hi clear`, so simply
-    -- re-applying the attributes makes the existing matchadd() work again.
-    vim.api.nvim_create_autocmd("ColorScheme", {
-        callback = function() vim.api.nvim_set_hl(0, "CursorWord", cursorword_hl) end,
     })
 end
 

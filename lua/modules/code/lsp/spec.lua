@@ -13,7 +13,7 @@ return {
         event = { "BufReadPost", "BufNewFile" },
         config = cfg("lsp"),
     },
-    { "williamboman/mason.nvim", config = cfg("mason") },
+    { "mason-org/mason.nvim", config = cfg("mason") },
     { "j-hui/fidget.nvim", config = cfg("fidget") },
     {
         "folke/trouble.nvim",

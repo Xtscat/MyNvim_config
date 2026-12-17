@@ -249,10 +249,12 @@ M.highlights = {
     GitSignsDeleteLn = { link = "GitSignsDelete" },
     GitSignsDeleteNr = { link = "GitSignsDelete" },
 
-    -- ibl 的旧名称 / whitespace 字符
-    IblWhitespace = { link = "IblIndent" },
-    IndentBlanklineChar = { link = "IblIndent" },
-    IndentBlanklineContextChar = { link = "IblScope" },
+    -- snacks.indent / snacks.words 高亮组（替代原 ibl 与 nvim-cursorline）
+    SnacksIndent = { fg = M.palette.surface0 },
+    SnacksIndentScope = { link = "Function" },
+    LspReferenceText = { bg = M.palette.mantle, underline = true },
+    LspReferenceRead = { bg = M.palette.mantle, underline = true },
+    LspReferenceWrite = { bg = M.palette.surface0, underline = true },
 
     -- 旧版诊断组
     DiagnosticDeprecated = { link = "DiagnosticWarn" },

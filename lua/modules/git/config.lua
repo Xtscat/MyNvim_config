@@ -41,7 +41,7 @@ function M.gitsigns()
             end
             -- `:wincmd x` leaves the cursor in the exchanged window
             vim.api.nvim_set_current_win(win)
-            vim.api.nvim_win_set_width(win, width)
+            vim.api.nvim_win_resize(win, width, -1)
         end,
     })
 end

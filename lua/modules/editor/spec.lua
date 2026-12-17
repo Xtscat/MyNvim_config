@@ -9,11 +9,16 @@ local function cfg(fn)
 end
 
 return {
-    { "numToStr/Comment.nvim", event = "VeryLazy", opts = require(C).comment },
+    -- Enhances Neovim's built-in gc/gcc commenting with treesitter context
+    { "folke/ts-comments.nvim", event = "VeryLazy", opts = {} },
     { "windwp/nvim-autopairs", event = "InsertEnter", opts = {} },
-    { "echasnovski/mini.ai", event = "VeryLazy", opts = {} },
+    { "nvim-mini/mini.ai", event = "VeryLazy", opts = {} },
     { "kawre/neotab.nvim", config = cfg("neotab") },
     { "nguyenvukhang/nvim-toggler", config = cfg("toggler") },
-    { "Pocco81/auto-save.nvim", config = cfg("autosave") },
-    { "ethanholz/nvim-lastplace", opts = {} },
+    {
+        "okuuva/auto-save.nvim",
+        cmd = "ASToggle",
+        event = { "InsertLeave", "TextChanged", "BufLeave", "FocusLost" },
+        config = cfg("autosave"),
+    },
 }

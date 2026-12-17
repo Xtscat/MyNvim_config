@@ -13,6 +13,10 @@ function M.register()
     Map.map({ "n", "x" }, "<leader>fc", function() Snacks.picker.grep() end, "Find Code")
     Map.nmap("<leader>fs", function() Snacks.picker.lsp_symbols() end, "Find Symbol")
 
+    -- snacks.words (jump between LSP references under cursor)
+    Map.nmap("]r", function() Snacks.words.jump(vim.v.count1) end, "Next Reference")
+    Map.nmap("[r", function() Snacks.words.jump(-vim.v.count1) end, "Prev Reference")
+
     -- neo-tree
     Map.nmap("tt", "<cmd>Neotree toggle<CR>", "Toggle File Tree")
     Map.nmap("<leader>e", "<cmd>Neotree reveal<CR>", "Reveal Current File")

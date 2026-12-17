@@ -88,9 +88,10 @@ function M.lsp()
 
         -- Bash
         bashls = {
-            bash = {
-                diagnostics = { enable = true },
-                completion = { enable = true },
+            settings = {
+                bashIde = {
+                    globPattern = vim.env.GLOB_PATTERN or "*@(.sh|.inc|.bash|.command)",
+                },
             },
         },
     }

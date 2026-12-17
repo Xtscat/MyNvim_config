@@ -1,8 +1,9 @@
 -- modules/ui/spec.lua
 --
 -- Look and layout: colorscheme, statusline, winbar, tabline, scrollbar,
--- indent guides, cursorword highlight, window management (edgy) and
--- terminal (toggleterm).
+-- window management (edgy) and terminal (toggleterm).
+-- (Indent guides and cursorword highlighting now live in modules/snacks;
+-- delayed cursorline lives in core/autocmds.lua.)
 
 local C = "modules.ui.config"
 local function cfg(fn)
@@ -22,14 +23,24 @@ return {
     { "navarasu/onedark.nvim", lazy = false },
 
     -- widgets
-    { "nvim-tree/nvim-web-devicons", lazy = true },
+    -- mini.icons replaces nvim-web-devicons via its built-in mock, covering
+    -- files, directories, filetypes and LSP kinds with consistent theme highlights.
+    {
+        "nvim-mini/mini.icons",
+        lazy = true,
+        init = function()
+            package.preload["nvim-web-devicons"] = function()
+                require("mini.icons").mock_nvim_web_devicons()
+                return package.loaded["nvim-web-devicons"]
+            end
+        end,
+        opts = {},
+    },
     { "folke/which-key.nvim", opts = {} },
     { "nvim-lualine/lualine.nvim", config = cfg("lualine") },
     { "Bekaboo/dropbar.nvim", config = cfg("dropbar") },
     { "romgrk/barbar.nvim", config = cfg("barbar") },
     { "petertriho/nvim-scrollbar", config = cfg("scrollbar") },
-    { "lukas-reineke/indent-blankline.nvim", config = cfg("indent_blankline") },
-    { "yamatsum/nvim-cursorline", config = cfg("cursorline") },
 
     -- window / terminal
     {

@@ -24,7 +24,7 @@ function M.register()
         group = vim.api.nvim_create_augroup("GitBlameKeys", { clear = true }),
         pattern = "gitsigns-blame",
         callback = function(ev)
-            Map.nmap("q", "<cmd>close<CR>", "Close Blame Panel", { buffer = ev.buf })
+            Map.nmap("q", "<cmd>close<CR>", "Close Blame Panel", { buf = ev.buf })
         end,
     })
 

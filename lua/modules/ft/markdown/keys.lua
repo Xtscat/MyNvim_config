@@ -18,8 +18,8 @@ function M.register()
             vim.b.completion = false
             -- buffer-local insert-mode maps. The table form is the
             -- vim.keymap.set style that utils/map.lua accepts.
-            Map.imap("<Tab>", "<C-t>", { buffer = true, remap = true, desc = "Indent List" })
-            Map.imap("<S-Tab>", "<C-d>", { buffer = true, remap = true, desc = "Un-indent List" })
+            Map.imap("<Tab>", "<C-t>", { buf = true, remap = true, desc = "Indent List" })
+            Map.imap("<S-Tab>", "<C-d>", { buf = true, remap = true, desc = "Un-indent List" })
         end,
     })
 end

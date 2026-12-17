@@ -4,32 +4,6 @@
 
 local M = {}
 
--- Comment.nvim options. Handed to lazy via the spec's `opts`, which calls
--- require("Comment").setup(M.comment) for us.
--- (The old config returned this table from a function that was never called,
--- so Comment never actually got these options.)
-M.comment = {
-    padding = true, -- keep one space after the comment leader
-    sticky = true,  -- keep the cursor position when commenting
-    toggler = {
-        line = "gcc",  -- toggle current line
-        block = "gbc", -- toggle current block
-    },
-    opleader = {
-        line = "gc",  -- gc<motion> operator
-        block = "gb",
-    },
-    extra = {
-        above = "gcO", -- insert a comment above
-        below = "gco",
-        eol = "gcA",   -- append a comment at end of line
-    },
-    mappings = {
-        basic = true,
-        extra = true,
-    },
-}
-
 -- neotab: make <Tab> indent when it makes sense, otherwise insert a tab.
 function M.neotab()
     require("neotab").setup({
@@ -75,25 +49,22 @@ function M.toggler()
     })
 end
 
--- auto-save: write the buffer on certain events.
+-- auto-save (okuuva/auto-save.nvim): write the buffer on certain events.
 function M.autosave()
+    local skip_ft = { lua = true, bigfile = true }
     require("auto-save").setup({
         enabled = true,
-        execution_message = {
-            message = function() return ("AutoSave: saved at " .. vim.fn.strftime("%H:%M:%S")) end,
-            dim = 0.18,
-            cleaning_interval = 1250,
+        trigger_events = {
+            immediate_save = { "BufLeave", "FocusLost", "QuitPre", "VimSuspend" },
+            defer_save = { "InsertLeave", "TextChanged" },
+            cancel_deferred_save = { "InsertEnter" },
         },
-        trigger_events = { "InsertLeave", "TextChanged", "BufLeave", "FocusLost" },
         -- Only save "normal" buffers: skip non-modifiable ones (terminals,
         -- quickfix, ...), lua (so it doesn't save half-edited config) and
-        -- "bigfile" -- the filetype snacks give files above 20MB, which would
+        -- "bigfile" -- the filetype snacks gives files above 20MB, which would
         -- otherwise be written on every TextChanged.
         condition = function(buf)
-            local fn = vim.fn
-            local utils = require("auto-save.utils.data")
-            return fn.getbufvar(buf, "&modifiable") == 1
-                and utils.not_in(fn.getbufvar(buf, "&filetype"), { "lua", "bigfile" })
+            return vim.bo[buf].modifiable and not skip_ft[vim.bo[buf].filetype]
         end,
         write_all_buffers = true,
         debounce_delay = 135,
