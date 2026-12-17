@@ -87,6 +87,10 @@ function M.theme_night()
             TabLine = { bg = "$bg_d", fg = "$light_grey" },
             TabLineFill = { bg = "$bg_d" },
             TabLineSel = { bg = "$bg3", fg = "$fg" },
+            -- snacks.indent defaults SnacksIndentScope to `Special` (red in
+            -- onedark); use a soft sky blue from the palette instead.
+            SnacksIndent = { fg = "$bg2" },
+            SnacksIndentScope = { fg = "$bg_blue" },
         },
     })
     vim.cmd.colorscheme("onedark")

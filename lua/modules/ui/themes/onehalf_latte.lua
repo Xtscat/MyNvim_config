@@ -251,7 +251,7 @@ M.highlights = {
 
     -- snacks.indent / snacks.words 高亮组（替代原 ibl 与 nvim-cursorline）
     SnacksIndent = { fg = M.palette.surface0 },
-    SnacksIndentScope = { link = "Function" },
+    SnacksIndentScope = { fg = tint(BLUE, 0.55) },
     LspReferenceText = { bg = M.palette.mantle, underline = true },
     LspReferenceRead = { bg = M.palette.mantle, underline = true },
     LspReferenceWrite = { bg = M.palette.surface0, underline = true },

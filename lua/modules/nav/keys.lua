@@ -39,7 +39,11 @@ function M.register()
     end
     Map.nmap("n", jump_matches("n"), "Next Match")
     Map.nmap("N", jump_matches("N"), "Prev Match")
-    Map.nmap("<Esc>", "<Cmd>noh<CR>", "Clear Search Highlight")
+    local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    Map.nmap("<Esc>", function()
+        vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+        vim.cmd.nohlsearch()
+    end, "Clear Search Highlight & Multicursors")
 
     -- haunt.nvim (ghost-text notes) -> <leader>n
     -- `haunt()` is a tiny accessor so we only require the module on use.
